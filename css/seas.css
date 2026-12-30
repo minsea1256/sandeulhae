@@ -50,7 +50,11 @@ li {
 .size-6 {
   width: 1.5rem;
 }
+.menu_toggle {
+  display: none;
+}
 .mine_meun {
+  background: url('../img/menu.png') no-repeat center top / cover;
   display: grid;
   grid-template-columns: 1fr 1fr;
   justify-items: center;
@@ -89,6 +93,8 @@ li {
 }
 
 .swiper-horizontal {
+  position: relative; /* 화살표 위치 기준 */
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -137,7 +143,8 @@ li {
 .swiper3-button-next svg, 
 .swiper3-button-prev svg {
   position: absolute;
-  top: 92rem;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 10;
   color: #fff;
   background-color: #00000075;
@@ -146,7 +153,7 @@ li {
   right: 1rem; /* 오른쪽 위치 */
 }
 .swiper3-button-prev svg {
-  left: 41rem;
+  left: 1rem;
 }
 
 .swiper2-button-next::after,
@@ -157,7 +164,8 @@ li {
 .swiper2-button-next svg, 
 .swiper2-button-prev svg {
   position: absolute;
-    top: 128rem;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 10;
     color: #fff;
     background-color: #00000075;
@@ -166,13 +174,14 @@ li {
   right: 1rem; /* 오른쪽 위치 */
 }
 .swiper2-button-prev svg {
-  left: 41rem;
+  left: 1rem;
 }
 
 
 
 /* business */
 .business_areas {
+  background-image: url('../img/business.png');
   background-position: center;
   background-size: cover;
   text-align: center;
@@ -275,4 +284,349 @@ textarea {
 .footer > span {
   display: flex;
   justify-content: center;
+}
+
+
+/* ==============================
+   반응형
+   ============================== */
+
+/* 작은 데스크톱 */
+@media (max-width: 1500px) {
+  .menu_item {
+    gap: 1.25rem;
+  }
+  .menu > ul > li > a {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .menu_button > a {
+    margin-left: 1.25rem;
+  }
+  .mine_meun {
+    justify-items: start;
+    padding-left: 6%;
+  }
+  .mine_title {
+    margin: 14rem 0;
+  }
+  .inquiry_item {
+    gap: 2rem;
+  }
+  .inquiry_img {
+    width: 100%;
+    max-width: 500px;
+    font-size: 2rem;
+    background-position: center;
+    background-size: cover;
+  }
+  form,
+  .input {
+    width: 100%;
+  }
+  form input,
+  form select,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+  .input {
+    text-align: center;
+  }
+  .input > div {
+    text-align: left;
+  }
+  .input > a {
+    display: inline-block;
+    position: static;
+    margin-top: 2rem;
+  }
+}
+
+/* 태블릿 */
+@media (max-width: 1240px) {
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .menu {
+    position: relative;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem 2rem;
+  }
+  .menu > img {
+    width: 170px;
+    height: auto;
+    margin-right: auto;
+  }
+  .menu_button > a {
+    margin: 0;
+  }
+  .menu_toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-left: 0.75rem;
+    padding: 0 9px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu_toggle > span {
+    display: block;
+    height: 2px;
+    background-color: #000;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .menu.is_open .menu_toggle > span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu.is_open .menu_toggle > span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu.is_open .menu_toggle > span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  .menu_item {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 2rem 1rem;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  }
+  .menu.is_open .menu_item {
+    display: flex;
+  }
+  .menu > ul > li > a {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .menu > ul > li:last-child > a {
+    border-bottom: 0;
+  }
+
+  .mine_title {
+    margin: clamp(6rem, 15vw, 11rem) 0;
+  }
+  .mine_title > img {
+    width: min(100%, 34vw);
+    height: auto;
+  }
+  .mine_title > p {
+    text-align: left;
+  }
+  .mine_title > h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    white-space: nowrap;
+  }
+
+  .int_title {
+    margin: 4rem 2rem 2.5rem;
+  }
+  .int_button_li {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 2rem;
+  }
+  .int_button_li > li > a {
+    display: block;
+    white-space: nowrap;
+  }
+  .int_mine_title {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding: 0 2rem;
+  }
+  .mine_titne {
+    margin: 0;
+  }
+  .mine_titne > a {
+    margin-top: 1.5rem;
+  }
+  .int_mine_title .div_img {
+    height: 20rem; /* swiper 기본값(100%)이면 한 줄 배치에서 높이가 0이 됨 */
+  }
+
+  .business_areas {
+    /* 화면이 좁아지면 흰 글씨가 사진의 밝은 부분과 겹쳐서 어둡게 덮음 */
+    background-image: linear-gradient(rgba(22, 36, 48, 0.55), rgba(22, 36, 48, 0.55)), url('../img/business.png');
+    margin-top: 5rem;
+    padding: 4rem 2rem;
+  }
+  .business_group_up,
+  .business_group_dvwn {
+    gap: 2rem;
+    padding: 2.5rem 0 0;
+  }
+  .business_g {
+    width: 100%;
+    max-width: 20rem;
+  }
+  .business_areas > a {
+    margin-bottom: 0;
+  }
+
+  .inquiry {
+    padding: 5rem 2rem;
+  }
+  .inquiry_item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    margin-top: 3rem;
+  }
+  .inquiry_img {
+    max-width: none;
+    height: 100%;
+    min-height: 460px;
+    margin-top: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+  .input {
+    grid-column: 1 / -1;
+  }
+  .input > textarea {
+    height: 11rem;
+  }
+  form input,
+  form select,
+  textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    font-size: 16px; /* 아이폰에서 입력할 때 화면이 확대되지 않게 */
+  }
+  form select {
+    background-color: #fff;
+  }
+
+  .footer_first,
+  .footer_center,
+  .footer_last {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  .footer > span {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  .menu {
+    padding: 0.5rem 1.25rem;
+  }
+  .menu > img {
+    width: 130px;
+  }
+  .menu_button > a {
+    width: 90px;
+    height: 40px;
+  }
+  .menu_toggle {
+    margin-left: 0.25rem;
+    margin-right: -9px;
+  }
+  .menu_item {
+    padding: 0.5rem 1.25rem 1rem;
+  }
+
+  /* 글을 위에, 음식 사진을 아래에 배치 */
+  .mine_meun {
+    display: block;
+    justify-items: normal;
+    padding: 0;
+    background: #ebe5dc;
+  }
+  .mine_meun::after {
+    content: "";
+    display: block;
+    height: 82vw;
+    background: url('../img/menu.png') no-repeat 78% 45% / 210% auto;
+  }
+  .mine_title {
+    margin: 0;
+    padding: 3rem 1.25rem 2.5rem;
+    text-align: center;
+  }
+  .mine_title > p {
+    text-align: center;
+  }
+  .mine_title > img {
+    width: min(100%, 260px);
+  }
+  .mine_title > h1 {
+    font-size: clamp(1.35rem, 6.6vw, 2rem);
+  }
+
+  .int_title {
+    margin: 3.5rem 1.25rem 2rem;
+  }
+  .int_button_li {
+    gap: 0.6rem;
+    padding: 0 1.25rem;
+  }
+  .int_button_li > li > a {
+    padding: 0.6rem 1.1rem;
+  }
+  .int_mine_title {
+    margin-top: 2rem;
+    padding: 0 1.25rem;
+  }
+  .int_mine_title .div_img {
+    height: 68vw;
+  }
+
+  .business_areas {
+    padding: 3.5rem 1.25rem;
+  }
+  .business_group_up,
+  .business_group_dvwn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .inquiry {
+    padding: 4rem 1.25rem;
+  }
+  .inquiry_item {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2rem;
+  }
+  .inquiry_img {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    font-size: clamp(1.4rem, 6.6vw, 2rem);
+  }
+  .input > a {
+    display: block;
+    padding: 0.9rem 1rem;
+  }
+
+  .footer {
+    padding: 2rem 1.25rem;
+  }
+  .footer_center,
+  .footer_last {
+    flex-direction: column;
+    margin-top: 0.75rem;
+  }
 }
