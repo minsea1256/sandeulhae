@@ -430,7 +430,7 @@ textarea {
   }
   .mine_title > h1 {
     margin-top: 0.75rem;
-    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    font-size: clamp(1.25rem, 3.2vw, 2.5rem);
     white-space: nowrap;
   }
 
@@ -548,12 +548,13 @@ textarea {
     padding: 0.5rem 1.25rem 1rem;
   }
 
-  /* 글을 위에, 음식 사진을 아래에 배치 */
+  /* 첫 화면은 음식 사진만 표시 (글은 화면에서만 숨기고 화면 읽기 프로그램에는 남김) */
   .mine_meun {
     display: block;
     justify-items: normal;
+    position: relative;
     padding: 0;
-    background: #ebe5dc;
+    background: none;
   }
   .mine_meun::after {
     content: "";
@@ -562,18 +563,12 @@ textarea {
     background: url('../img/menu.png') no-repeat 78% 45% / 210% auto;
   }
   .mine_title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     margin: 0;
-    padding: 3rem 1.25rem 2.5rem;
-    text-align: center;
-  }
-  .mine_title > p {
-    text-align: center;
-  }
-  .mine_title > img {
-    width: min(100%, 260px);
-  }
-  .mine_title > h1 {
-    font-size: clamp(1.35rem, 6.6vw, 2rem);
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .int_title {
