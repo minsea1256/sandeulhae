@@ -559,8 +559,8 @@ textarea {
   .mine_meun::after {
     content: "";
     display: block;
-    height: 82vw;
-    background: url('../img/menu.png') no-repeat 78% 45% / 210% auto;
+    height: 64vw;
+    background: url('../img/menu.png') no-repeat 91% 43% / 170% auto;
   }
   .mine_title {
     position: absolute;
